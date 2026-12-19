@@ -41,7 +41,7 @@ class VprikolAPI(VprikolHTTPClient):
     def __init__(self, token: Optional[str] = None, base_url: str = "https://api.szx.su/",
                  timeout: Optional[Union[aiohttp.ClientTimeout, int, float]] = None, session: Optional[aiohttp.ClientSession] = None,
                  connector: Optional[aiohttp.BaseConnector] = None, retry_count: int = 0, retry_backoff: float = 0.25):
-        self.headers = {"User-Agent": "vprikol-python-lib-7.4.2-release"}
+        self.headers = {"User-Agent": "vprikol-python-lib-7.4.3-release"}
         if token:
             self.headers["VP-API-Token"] = token
         super().__init__(base_url, self.headers, session=session, timeout=timeout, connector=connector,
@@ -673,8 +673,9 @@ class VprikolAPI(VprikolHTTPClient):
     async def get_items(self, item_type: Optional[int] = None, name: Optional[str] = None,
                         skin_id: Optional[int] = None, availability: Optional[Literal["tradeable", "rentable"]] = None,
                         server_id: Optional[int] = None, period: Literal['1d', '1w', '1m', '3m', '6m', '1y'] = '1m',
-                        limit: int = 50, offset: int = 0) -> ItemsResponse:
+                        limit: int = 50, offset: int = 0, item_id: Optional[int] = None) -> ItemsResponse:
         params = {
+            "item_id": str(item_id) if item_id is not None else None,
             "item_type": str(item_type) if item_type is not None else None,
             "name": name,
             "skin_id": str(skin_id) if skin_id is not None else None,
