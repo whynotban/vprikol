@@ -35,6 +35,21 @@ class MembersResponse(BaseModel):
     players: List[MembersPlayer]
 
 
+class FractionSalaryRank(BaseModel):
+    rank_number: int
+    rank_label: str
+    salary: int
+
+
+class FractionSalariesResponse(BaseModel):
+    server_id: int
+    server_label: str
+    fraction_id: int
+    fraction_label: str
+    updated_at: datetime.datetime
+    ranks: List[FractionSalaryRank]
+
+
 class FractionMemberHistoryEntry(BaseModel):
     id: int
     server_id: int

@@ -22,7 +22,7 @@ from .models import (ServerStatusResponse, RatingResponse, CheckRpResponse, RpNi
                      PlayerCommentCreateRequest, PlayerCommentDeleteRequest, PlayerCommentResponse,
                      PlayerCommentsListResponse, CommentComplaintCreateRequest, CommentComplaintResponse,
                      PendingCommentsResponse, PendingComplaintsResponse, AllCommentsResponse, CommentsCountResponse,
-                     HostStatsResponse, FractionMemberHistoryResponse, MarketplaceAuthorContext, MarketplaceAuthorRequest, MarketplaceListRequest,
+                     HostStatsResponse, FractionMemberHistoryResponse, FractionSalariesResponse, MarketplaceAuthorContext, MarketplaceAuthorRequest, MarketplaceListRequest,
                      MarketplaceContactClickRequest, MarketplaceFavoriteRequest, MarketplaceListingActionRequest, MarketplaceListingResponse,
                      MarketplaceListingDeleteRequest, MarketplaceListingsResponse, MarketplaceModerationListResponse, MarketplaceModerationRequest, MarketplaceMyListingsResponse,
                      MarketplacePromoteRequest, MarketplacePromoteResponse, MarketplaceSimilarResponse, MarketplaceUserListingCreateRequest,
@@ -41,7 +41,7 @@ class VprikolAPI(VprikolHTTPClient):
     def __init__(self, token: Optional[str] = None, base_url: str = "https://api.szx.su/",
                  timeout: Optional[Union[aiohttp.ClientTimeout, int, float]] = None, session: Optional[aiohttp.ClientSession] = None,
                  connector: Optional[aiohttp.BaseConnector] = None, retry_count: int = 0, retry_backoff: float = 0.25):
-        self.headers = {"User-Agent": "vprikol-python-lib-7.4.4-release"}
+        self.headers = {"User-Agent": "vprikol-python-lib-7.4.5-release"}
         if token:
             self.headers["VP-API-Token"] = token
         super().__init__(base_url, self.headers, session=session, timeout=timeout, connector=connector,
@@ -427,6 +427,11 @@ class VprikolAPI(VprikolHTTPClient):
         params = {"server_id": str(server_id), "fraction_id": str(fraction_id)}
         response = await self._request("GET", "fraction/members", params=params)
         return MembersResponse.model_validate(response)
+
+    async def get_fraction_salaries(self, server_id: int, fraction_id: int) -> FractionSalariesResponse:
+        params = {"server_id": str(server_id), "fraction_id": str(fraction_id)}
+        response = await self._request("GET", "fraction/salaries", params=params)
+        return FractionSalariesResponse.model_validate(response)
 
     async def get_fraction_member_history(self, server_id: int, fraction_id: Optional[int] = None,
                                           nickname: Optional[str] = None,

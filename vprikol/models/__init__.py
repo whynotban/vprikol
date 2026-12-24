@@ -17,7 +17,7 @@ from .player import (CheckRpResponse, RpNickResponse, FindPlayerResponse, Online
                      CommentComplaintResponse, PendingCommentsResponse, PendingComplaintResponse, PendingComplaintsResponse, AllCommentsResponse, CommentsCountResponse)
 from .fraction import (MembersResponse, LeadersResponse, InterviewsResponse, MembersPlayer,
                       MembersRecord, FractionMemberHistoryEntry, FractionMemberHistoryResponse,
-                      LeaderEntry, InterviewEntry)
+                      FractionSalariesResponse, FractionSalaryRank, LeaderEntry, InterviewEntry)
 from .token import (TokenResponse, RequestLogResponse, RequestStatsResponse, RequestLogEntry, RateLimitStatusResponse,
                     TokenUsageEntry, TokensUsageResponse, RequestJournalKind, RequestJournalEntry, RequestJournalResponse,
                     RequestsTimelinePoint, RequestsMethodSummary, RequestsTokenSummary, RequestsOverviewResponse)
