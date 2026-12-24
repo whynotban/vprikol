@@ -278,6 +278,7 @@ class PlayersResponse(BaseModel):
     server_label: str
     players: List[PlayerEntry]
     updated_at: datetime.datetime
+    collector: Optional[str] = None
 
 
 class PlayerCommentCreateRequest(BaseModel):
