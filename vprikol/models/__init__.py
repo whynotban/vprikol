@@ -6,7 +6,7 @@ from .server import (ServerStatusResponse, RatingResponse, EstateResponse, Estat
                      GhettoRatingEntry, GhettoRatingResponse, GhettoCaptureEntry, GhettoCapturesResponse,
                      FamilyTopEntry, FamilyTopResponse, FamilyCaptureEntry, FamilyCapturesResponse)
 from .player import (CheckRpResponse, RpNickResponse, FindPlayerResponse, OnlineResponse,
-                     NicknameHistoryEntry, MoneyHistoryEntry, PlayerViewsResponse, PlayerSessionsResponse,
+                     PlayerNicknameResponse, NicknameHistoryEntry, MoneyHistoryEntry, PlayerViewsResponse, PlayerSessionsResponse,
                      PlayerCalendarResponse, PlayerGeneral, PlayerFraction, PlayerMoney, PlayerLvl,
                      PlayerPunishes, PlayerVIP, PlayerRatingEntry, AdminInfo, PlayerViewEntry, OnlineEntry,
                      PlayerSessionEntry, CalendarDayEntry, PrivacyToggleRequest, HiddenProfileEntry,

@@ -200,6 +200,10 @@ class PlayerCalendarResponse(BaseModel):
     days: List[CalendarDayEntry]
 
 
+class PlayerNicknameResponse(BaseModel):
+    nickname: str
+
+
 class NicknameHistoryEntry(BaseModel):
     old_value: Optional[str]
     new_value: Optional[str]

@@ -9,7 +9,7 @@ from .models import (ServerStatusResponse, RatingResponse, CheckRpResponse, RpNi
                      LeadersResponse, InterviewsResponse, PlayersResponse, MapResponse, RatingType, EstateType,
                      BotDetectionResponse, CheckRpManualOverridesListResponse, AIResponse, IdeasResponse,
                      SSSettings, SSValidateResponse,
-                     NicknameHistoryEntry, MoneyHistoryEntry, EstateHistoryResponse, EstateHistoryType, AdminsResponse,
+                     PlayerNicknameResponse, NicknameHistoryEntry, MoneyHistoryEntry, EstateHistoryResponse, EstateHistoryType, AdminsResponse,
                      PlayerViewsResponse, PlayerSessionsResponse, PlayerCalendarResponse, ServerOnlineHistoryResponse,
                      EXPCalcResponse, MapZonesResponse, CurrencyResponse, PunishType, PunishHistoryResponse,
                      FindStatsResponse, TokensUsageResponse, RequestJournalKind, RequestJournalEntry, RequestJournalResponse, RequestsOverviewResponse,
@@ -41,7 +41,7 @@ class VprikolAPI(VprikolHTTPClient):
     def __init__(self, token: Optional[str] = None, base_url: str = "https://api.szx.su/",
                  timeout: Optional[Union[aiohttp.ClientTimeout, int, float]] = None, session: Optional[aiohttp.ClientSession] = None,
                  connector: Optional[aiohttp.BaseConnector] = None, retry_count: int = 0, retry_backoff: float = 0.25):
-        self.headers = {"User-Agent": "vprikol-python-lib-7.4.5-release"}
+        self.headers = {"User-Agent": "vprikol-python-lib-7.4.6-release"}
         if token:
             self.headers["VP-API-Token"] = token
         super().__init__(base_url, self.headers, session=session, timeout=timeout, connector=connector,
@@ -399,6 +399,11 @@ class VprikolAPI(VprikolHTTPClient):
         params = {"server_id": str(server_id), "nickname": nickname, "year": str(year), "month": str(month)}
         response = await self._request("GET", "player/sessions/calendar", params=params)
         return PlayerCalendarResponse.model_validate(response)
+
+    async def get_player_nickname(self, server_id: int, account_id: int) -> PlayerNicknameResponse:
+        params = {"server_id": str(server_id), "account_id": str(account_id)}
+        response = await self._request("GET", "player/nickname", params=params)
+        return PlayerNicknameResponse.model_validate(response)
 
     async def get_player_history(self, server_id: int, history_type: Literal['nickname', 'total_money'],
                                  nickname: Optional[str] = None, account_id: Optional[int] = None,
