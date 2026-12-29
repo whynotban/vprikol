@@ -133,8 +133,8 @@ class CurrencyRequest(BaseModel):
     btc: int
     ltc: int
     eth: int
-    euro: int
     asc: int
+    aarrp: int = 0
     vc_buy: int
     vc_sell: int
 

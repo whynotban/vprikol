@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "vprikol"
-version = "7.4.6"
+version = "7.4.7"
 description = ""
 authors = ["whynotban <dev@szx.su>"]
 readme = "README.md"
